@@ -597,8 +597,9 @@ body.nav-open .nav__mobile{display:flex;animation:slideDown .22s var(--ease)}
 /* =========================================================
    KONFIGURASI SUPABASE
    ========================================================= */
-const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR_ANON_PUBLIC_KEY';
+// Membaca dari environment variable Vercel (Vite)
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || 'https://poozsrwetofwcbrfliuo.supabase.co';
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvb3pzcndldG9md2NicmZsaXVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODg0NDcsImV4cCI6MjExMTk2NDQ0N30.FPOx9bSv8LA6X-3FhtX01HC47ndOhvCXhNIzuCQ9tt4';
 const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const IS_CLOUD = supabaseClient && SUPABASE_URL !== 'https://YOUR_PROJECT_ID.supabase.co';
 
